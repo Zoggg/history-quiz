@@ -224,4 +224,16 @@ loadProgress();render();updateHelpUI();</script>
 })();
 </script>
 
+
+<script>
+(function () {
+  const url = new URL(window.location.href);
+  if (url.searchParams.has("utm_source")) {
+    url.searchParams.delete("utm_source");
+    const cleanUrl = url.pathname + (url.search ? url.search : "") + url.hash;
+    window.history.replaceState({}, document.title, cleanUrl);
+  }
+})();
+</script>
+
 </body></html>
